@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Login | MediCare+</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-shell">
+
+        <!-- Left: form -->
+        <div class="login-panel">
+
+            <div class="login-brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.4"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">MediCare+</span>
+                    <span class="brand-sub">Hospital Suite</span>
+                </span>
+            </div>
+
+            <h1 class="login-title">Welcome back</h1>
+            <p class="login-sub">Sign in to your administrator account to continue.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert--error">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 8v5M12 16h.01"/>
+                            </svg>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/login" class="login-form">
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input class="input" type="text" id="username" name="username"
+                           placeholder="Enter your username" autocomplete="username" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input class="input" type="password" id="password" name="password"
+                           placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--block"
+                        style="height: 42px; margin-top: 4px;">
+                    Sign in
+                </button>
+
+            </form>
+
+            <p class="login-foot">
+                &copy; 2026 MediCare+ &middot; Hospital Management System
+            </p>
+
+        </div>
+
+        <!-- Right: brand panel -->
+        <div class="login-aside">
+
+            <div class="login-aside__art">
+                <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" width="100%">
+                    <rect x="110" y="85" width="280" height="270" rx="14"
+                          fill="#ffffff" stroke="#c7dbff" stroke-width="3"/>
+                    <rect x="195" y="30" width="110" height="55" rx="10" fill="#2563eb"/>
+                    <path d="M250 40 V75 M232 57.5 H268"
+                          stroke="white" stroke-width="9" stroke-linecap="round"/>
+                    <g fill="#dbe7ff">
+                        <rect x="140" y="120" width="45" height="45" rx="6"/>
+                        <rect x="225" y="120" width="45" height="45" rx="6"/>
+                        <rect x="310" y="120" width="45" height="45" rx="6"/>
+                        <rect x="140" y="195" width="45" height="45" rx="6"/>
+                        <rect x="310" y="195" width="45" height="45" rx="6"/>
+                    </g>
+                    <g fill="#2563eb">
+                        <rect x="158" y="131" width="9" height="23"/>
+                        <rect x="151" y="138" width="23" height="9"/>
+                        <rect x="243" y="131" width="9" height="23"/>
+                        <rect x="236" y="138" width="23" height="9"/>
+                        <rect x="328" y="131" width="9" height="23"/>
+                        <rect x="321" y="138" width="23" height="9"/>
+                    </g>
+                    <rect x="215" y="255" width="70" height="100" rx="6" fill="#0d9488"/>
+                    <circle cx="272" cy="305" r="4" fill="white"/>
+                    <path d="M65 355 H435" stroke="#0d9488" stroke-width="7"
+                          stroke-linecap="round" opacity="0.5"/>
+                </svg>
+            </div>
+
+            <h2 class="login-aside__title">Your Health, Our Priority</h2>
+
+            <p class="login-aside__text">
+                A single workspace to manage patients, staff, appointments,
+                admissions and billing.
+            </p>
+
+            <div class="login-points">
+                <div class="login-point">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                    <span>Centralized patient &amp; clinical records</span>
+                </div>
+                <div class="login-point">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                    <span>Real-time room and admission tracking</span>
+                </div>
+                <div class="login-point">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                    <span>Billing, payments and exportable reports</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
